@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>數位廣告分析｜C 牌 × R 牌</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d22;--mut:#5d6070;--card:#f3f4f8;--bd:#e1e3ea;--c1:#4a5fd6;--c2:#e08a2e;--c3:#2f9e63;--c4:#9aa0b5;--bad:#d64545;--ok:#2f9e63;--warn:#d89a1c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161b;--fg:#f1f2f6;--mut:#a3a7b8;--card:#1f2129;--bd:#2f323d;--c1:#8fa0ff;--c2:#f0a85a;--c3:#5cc88e;--c4:#6c7186;--bad:#ff7a7a;--ok:#5cc88e;--warn:#f0c24f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15161b;--fg:#f1f2f6;--mut:#a3a7b8;--card:#1f2129;--bd:#2f323d;--c1:#8fa0ff;--c2:#f0a85a;--c3:#5cc88e;--c4:#6c7186;--bad:#ff7a7a;--ok:#5cc88e;--warn:#f0c24f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--bd);display:flex;gap:4px;overflow-x:auto;padding:8px 16px;z-index:5}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;padding:4px 12px;border-radius:99px;white-space:nowrap}nav a.on{background:var(--c1);color:var(--bg)}
+section{max-width:920px;margin:0 auto;padding:52px 20px}
+h1{font-size:clamp(34px,8vw,60px);line-height:1.15;margin:8px 0}h2{font-size:26px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 20px}
+.tag{display:inline-block;background:var(--card);border:1px solid var(--bd);padding:2px 12px;border-radius:99px;font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}.card b{display:block}
+.big{font-size:34px;font-weight:800;line-height:1.2}.mut{color:var(--mut);font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:6px 16px;border-radius:99px;cursor:pointer}button.on{background:var(--c1);color:var(--bg);border-color:var(--c1)}
+.row{display:grid;grid-template-columns:110px 1fr 1fr 70px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.row.h{color:var(--mut);font-size:13px}.up{color:var(--ok)}.dn{color:var(--bad)}
+.bw{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin-top:3px}.bw i{display:block;height:100%;background:var(--c1);transition:width .8s}.bw.n i{background:var(--c2)}
+.stack{display:flex;height:40px;border-radius:10px;overflow:hidden;margin:6px 0 14px;font-size:12px;color:#fff}
+.stack div{display:flex;align-items:center;justify-content:center;transition:flex .8s;white-space:nowrap;overflow:hidden}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:4px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.verdict{border-left:5px solid var(--ok);padding-left:14px;margin-top:14px}.verdict.bad{border-color:var(--bad)}
+.gauge{position:relative;height:18px;border-radius:9px;margin:30px 0 8px;background:linear-gradient(90deg,var(--bad) 0 30%,var(--warn) 30% 50%,var(--ok) 50% 100%)}
+.gauge i{position:absolute;top:-8px;width:4px;height:34px;background:var(--fg);border-radius:2px;transition:left .2s}
+.gl{display:flex;font-size:12px;color:var(--mut)}input[type=range]{width:100%;accent-color:var(--c1)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}ul{padding-left:20px;margin:6px 0}
+footer{text-align:center;color:var(--mut);padding:36px 20px;font-size:13px}
+@media(max-width:560px){.row{grid-template-columns:80px 1fr 1fr 56px;font-size:13px}}
+</style>
+</head>
+<body>
+<nav id="nav"><a href="#top">摘要</a><a href="#ga">GA 比較</a><a href="#src">流量來源</a><a href="#ads">廣告成效</a><a href="#roas">ROAS 判讀</a><a href="#sug">建議</a></nav>
+
+<section id="top">
+  <span class="tag">2023/05 vs 2023/09 · Google Analytics + Meta 廣告後台</span>
+  <h1>數位廣告分析<br>C 牌 × R 牌</h1>
+  <p class="sub">哪個品牌流量變多、廣告該不該繼續投、下一步怎麼優化。</p><div class="card" style="margin-bottom:12px"><b>我的角色：數據分析與建議</b><span class="mut">受諮詢者委託，負責解讀 GA 與廣告後台數據並提出建議；廣告的調整與優化執行不在我的負責範圍。</span></div>
+  <div class="grid">
+    <div class="card"><div class="mut">C 牌使用者（5→9 月）</div><div class="big up">+65%</div></div>
+    <div class="card"><div class="mut">R 牌使用者（5→9 月）</div><div class="big dn">−25%</div></div>
+    <div class="card"><div class="mut">C 轉換廣告 ROAS</div><div class="big up">8.39</div></div>
+    <div class="card"><div class="mut">R 轉換廣告 ROAS</div><div class="big dn">0.89</div><div class="mut">未打平廣告費</div></div>
+  </div>
+</section>
+
+<section id="ga">
+  <h2>GA 數據：5 月 vs 9 月</h2><p class="sub">切換品牌，看各指標變化</p>
+  <div class="tabs" id="gt"><button class="on" data-b="C">C 牌</button><button data-b="R">R 牌</button></div>
+  <div class="card" id="gb"></div>
+  <p class="mut">共同優點：平均工作時間增加、跳出率降低、單次工作階段頁數增加。共同缺點：新用戶比例仍高（90% 以上），回訪客少、黏著度不足。</p>
+</section>
+
+<section id="src">
+  <h2>流量來源結構</h2><p class="sub">只列四大來源，其餘歸為「其他」</p>
+  <div class="tabs" id="st"><button class="on" data-b="C">C 牌</button><button data-b="R">R 牌</button></div>
+  <div class="card"><b>5 月</b><div class="stack" id="s5"></div><b>9 月</b><div class="stack" id="s9"></div>
+    <div class="lg"><span><i style="background:var(--c1)"></i>Referral</span><span><i style="background:var(--c2)"></i>FB 廣告</span><span><i style="background:var(--c3)"></i>直接流量</span><span><i style="background:#8a63d2"></i>自然搜尋</span><span><i style="background:var(--c4)"></i>其他</span></div></div>
+  <div class="card" id="sn" style="margin-top:12px"></div>
+</section>
+
+<section id="ads">
+  <h2>FB 廣告後台成效</h2><p class="sub">不同目標看不同指標：轉換看轉換率與 ROAS，流量看 CTR 與 CPC，知名度看曝光與 CPM</p>
+  <div class="tabs" id="at"></div>
+  <div class="grid" id="am"></div>
+  <div class="card verdict" id="av"></div>
+</section>
+
+<section id="roas">
+  <h2>ROAS 判讀器</h2><p class="sub">拖曳滑桿，看原分析的判斷標準：5 以上不動、3~5 介入優化、3 以下先停掉調整</p>
+  <div class="card">
+    <div class="big" id="rv">8.39</div><div id="rt" style="font-weight:700"></div>
+    <div class="gauge"><i id="rp"></i></div>
+    <div class="gl"><span style="flex:3">&lt;3 先停</span><span style="flex:2">3~5 優化</span><span style="flex:5">5↑ 維持</span></div>
+    <input type="range" id="rs" min="0" max="10" step="0.01" value="8.39" aria-label="ROAS">
+    <div class="tabs" style="margin:12px 0 0"><button data-v="8.39">C 8.39</button><button data-v="6.95">C 6.95</button><button data-v="0.895">R 0.89</button></div>
+  </div>
+</section>
+
+<section id="sug">
+  <h2>結論與建議</h2>
+  <div class="cmp">
+    <div class="card"><b>流量面</b><ul><li>有投 FB 廣告就能拉到大量新客；沒投時 Referral 變主力</li><li>建議以 FB 廣告為主、Referral 為輔</li><li>先確認客群以新客或舊客為主，再決定拉新或拉回訪</li></ul></div>
+    <div class="card"><b>黏著度</b><ul><li>新客進站後提供註冊折價</li><li>直接流量用戶經營會員等級與舊客回饋</li><li>自然搜尋用戶視為潛在客，給新用戶折價</li></ul></div>
+    <div class="card"><b>追蹤設定</b><ul><li>確認網站設定、UTM、GA 追蹤碼，避免流量被誤歸直接流量</li></ul></div>
+    <div class="card"><b>R 廣告優化</b><ul><li>先停廣告再調整</li><li>改用高單價商品組合做素材（客單約 1,119）</li><li>嘗試消費力更高的受眾</li><li>拆 4–6 組素材 × 受眾，同跑 7–14 天，好的續跑、差的立刻停</li></ul></div>
+  </div>
+</section>
+<footer>分析與建議作品｜我負責數據解讀與建議，不負責廣告優化執行；ROAS 與各門檻判讀為原分析的標準。</footer>
+
+<script>
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('en-US');
+const sec=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+const GA={C:[["使用者",22358,36979],["新使用者",20285,34980],["工作階段",32004,52942],["網頁瀏覽量",87032,153861],["單次頁數",2.72,2.91],["平均時長(秒)",116,125],["跳出率 %",7.45,5.55,1]],
+R:[["使用者",5737,4277],["新使用者",5429,3862],["工作階段",7815,6301],["網頁瀏覽量",19727,18100],["單次頁數",2.52,2.87],["平均時長(秒)",123,153],["跳出率 %",10.33,9.09,1]]};
+function ga(b){let h='<div class="row h"><span>指標</span><span>5 月</span><span>9 月</span><span>變化</span></div>';
+GA[b].forEach(r=>{const d=(r[2]-r[1])/r[1]*100,good=r[3]?d<0:d>0,m=Math.max(r[1],r[2]);
+h+=`<div class="row"><b>${r[0]}</b><span>${fmt(r[1])}<div class="bw n"><i style="width:${r[1]/m*100}%"></i></div></span><span>${fmt(r[2])}<div class="bw"><i style="width:${r[2]/m*100}%"></i></div></span><b class="${good?'up':'dn'}">${d>0?'+':''}${d.toFixed(1)}%</b></div>`});$('#gb').innerHTML=h}
+function tab(id,fn){$(id).onclick=e=>{const x=e.target.closest('button');if(!x)return;document.querySelectorAll(id+' button').forEach(y=>y.classList.toggle('on',y===x));fn(x.dataset)}}
+tab('#gt',d=>ga(d.b));ga('C');
+const SRC={C:{5:[50,12.94,16.91,15.79],9:[28.4,39.8,16.97,10.52]},R:{5:[28.61,40.69,15.69,10.75],9:[43.01,18.48,20.62,13.14]}};
+const SN={C:"5 月以 Referral 為主（50%），9 月 FB 廣告躍升到 39.8%；直接流量兩個月都約 17%，代表有一群穩定的品牌客。",R:"5 月以 FB 廣告為主（40.69%），9 月改由 Referral 主導（43.01%）；直接流量 15.69% → 20.62%、自然搜尋 10.75% → 13.14%，穩定客與潛在客都在增加。"};
+const col=['var(--c1)','var(--c2)','var(--c3)','#8a63d2','var(--c4)'];
+function src(b){[5,9].forEach(m=>{const v=SRC[b][m].slice(),o=100-v.reduce((a,c)=>a+c,0),a=[v[0],v[1],v[2],v[3],o];
+$('#s'+m).innerHTML=a.map((x,i)=>`<div style="flex:${x};background:${col[i]}" title="${x.toFixed(1)}%">${x>7?x.toFixed(1)+'%':''}</div>`).join('')});$('#sn').textContent=SN[b]}
+tab('#st',d=>src(d.b));src('C');
+const AD={"C 轉換":{k:"C",bud:70000,m:[["曝光次數","1,042,059"],["觸及人數","272,307"],["連結點擊","13,408"],["購買次數","573"],["購買轉換率","4.27%"],["CPC","5.2"],["CPM","67.2"],["CTR","1.29%"],["ROAS","8.39 / 6.95"]],v:"目標為轉換，重點看轉換率與 ROAS。轉換率 4.27%（1% 以上即佳），兩個 ROAS 皆在 5 以上，維持現有條件持續投放。",ok:1},
+"C 流量":{k:"C",bud:20000,m:[["曝光次數","274,030"],["觸及人數","101,141"],["連結點擊","14,728"],["購買次數","11"],["購買轉換率","0.07%"],["CPC","1.4"],["CPM","73.0"],["CTR","5.37%"]],v:"目標為流量，重點看 CTR 與 CPC。CTR 5.37%（1% 以上即佳）、CPC 1.4（10 元以下很好）。CTR 若掉到 1% 以下、CPC 超過 50 元再優化素材。",ok:1},
+"C 知名度":{k:"C",bud:10000,m:[["曝光次數","630,961"],["觸及人數","418,798"],["連結點擊","569"],["曝光率","66.37%"],["CPC","17.6"],["CPM","15.8"],["CTR","0.09%"]],v:"目標為知名度，重點看曝光率與 CPM。曝光率 66.37%，CPM 15.8（100 元以下很好）。CPM 若升到 200 元以上，建議避開熱門標籤。",ok:1},
+"R 轉換":{k:"R",bud:25000,m:[["曝光次數","204,374"],["觸及人數","62,570"],["連結點擊","1,468"],["購買次數","20"],["購買轉換值","22,382"],["購買轉換率","1.36%"],["客單價","1,119"],["CPC","17.0"],["CPM","122.3"],["CTR","0.72%"],["ROAS","0.895"]],v:"轉換率 1.36% 尚可，但 ROAS 只有 0.89、轉換值 22,382 低於花費 25,000，營收未打平廣告費。建議先停廣告，調整受眾與素材：換高單價商品組合、找消費力更高的受眾，並拆 4–6 組同時測 7–14 天。",ok:0}};
+$('#at').innerHTML=Object.keys(AD).map((k,i)=>`<button class="${i?'':'on'}" data-k="${k}">${k}</button>`).join('');
+function ad(k){const a=AD[k];$('#am').innerHTML=`<div class="card"><div class="mut">花費</div><div class="big">NT$${fmt(a.bud)}</div></div>`+a.m.map(x=>`<div class="card"><div class="mut">${x[0]}</div><div class="big" style="font-size:24px">${x[1]}</div></div>`).join('');
+const v=$('#av');v.className='card verdict'+(a.ok?'':' bad');v.innerHTML=`<b>${a.ok?'✓ 可持續投放':'⚠ 建議先停掉調整'}</b>${a.v}`}
+tab('#at',d=>ad(d.k));ad("C 轉換");
+function roas(v){v=+v;$('#rv').textContent=v;$('#rs').value=v;$('#rp').style.left=`calc(${Math.min(v,10)*10}% - 2px)`;
+const t=$('#rt');t.style.color='';if(v>=5){t.textContent='非常好，可不更動';t.className='up'}else if(v>=3){t.textContent='可介入優化調整策略';t.style.color='var(--warn)';t.className=''}else{t.textContent='可能開始賠錢，建議先停掉再調整';t.className='dn'}}
+$('#rs').oninput=e=>roas(e.target.value);
+document.querySelectorAll('#roas .tabs button').forEach(b=>b.onclick=()=>roas(b.dataset.v));roas(8.39);
+const L=[...document.querySelectorAll('nav a')],S=L.map(a=>$(a.getAttribute('href')));
+addEventListener('scroll',()=>{let i=0;S.forEach((s,j)=>{if(s.getBoundingClientRect().top<120)i=j});L.forEach((a,j)=>a.classList.toggle('on',j===i))});
+</script>
+</body>
+</html>
