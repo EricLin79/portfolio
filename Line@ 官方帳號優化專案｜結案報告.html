@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Line@ 官方帳號優化專案｜結案報告</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#F1F4F3;--card:#fff;--ink:#101D2B;--mute:#5B6876;--line:#D5DCDF;--amber:#F5A524;--teal:#0F8B8D;--red:#D6453D;--soft:#E3EEEE;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1620;--card:#15222F;--ink:#E8EEF2;--mute:#9AA8B5;--line:#2A3A49;--soft:#173038}}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 "Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#fff;padding:44px 0 0}
+header h1{font-size:clamp(28px,5vw,46px);line-height:1.25;margin:0 0 8px;font-weight:900;letter-spacing:.02em}
+header p{margin:0 0 28px;color:#B9C6D0;max-width:560px}
+nav{display:flex;gap:6px}
+nav button{font:700 15px "Noto Sans TC",sans-serif;padding:12px 20px;border:0;border-radius:10px 10px 0 0;background:#1E3042;color:#B9C6D0;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav button:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+section.case{padding:36px 0 70px}
+h2{font-size:26px;margin:52px 0 6px;line-height:1.35}
+h2:first-child{margin-top:0}
+.sub{color:var(--mute);margin:0 0 20px;max-width:640px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:8px 0 0}
+.kpi{background:var(--card);border-left:6px solid var(--teal);padding:18px 20px;border-radius:6px}
+.kpi b{display:block;font-size:44px;line-height:1.1;font-weight:900;color:var(--teal)}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.big b{font-size:30px;padding-top:9px}
+.panel{background:var(--card);border-radius:10px;padding:22px;border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font:500 14px "Noto Sans TC",sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.pain[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.sol{padding:10px 14px;border-radius:8px;background:var(--soft);margin:0 0 8px;opacity:.35;transition:opacity .2s}
+.sol.on{opacity:1;outline:2px solid var(--teal)}
+.steps{display:flex;gap:0;overflow-x:auto;padding-bottom:6px}
+.step{flex:1 0 150px;background:var(--soft);padding:14px 16px;margin-right:4px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);}
+.step.bad{background:#F6DAD7;color:#4A1814}
+.step b{display:block}.step small{opacity:.8}
+.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.phase ul{list-style:none;margin:10px 0 0;padding:0}
+.phase li label{display:flex;gap:10px;padding:5px 0;cursor:pointer;align-items:flex-start}
+.phase input{margin-top:7px;accent-color:var(--teal)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+.phone{width:250px;margin:0 auto;border:8px solid var(--ink);border-radius:30px;background:var(--card);overflow:hidden}
+.phone .top{padding:10px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.phone .msg{height:120px;padding:14px;font-size:13px;color:var(--mute)}
+.phone .menu{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.phone .menu button{font:500 12px/1.3 "Noto Sans TC",sans-serif;padding:14px 4px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:54px}
+.phone .menu button[aria-pressed=true]{background:var(--amber);color:#101D2B;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left;color:var(--mute)}
+td.hl,th.hl{background:var(--soft);font-weight:700}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--teal)}
+svg text{fill:var(--mute);font:12px "Noto Sans TC",sans-serif}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.calc label{font-size:13px;color:var(--mute);display:block}
+.calc input,.tbl input{width:100%;font:500 16px "Noto Sans TC",sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.out{font-size:36px;font-weight:900;color:var(--teal);line-height:1.2}
+.gantt{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;align-items:center;font-size:14px}
+.gantt .track{background:var(--line);height:22px;border-radius:5px;position:relative}
+.gantt .track i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--amber)}
+.gantt .track i.n{background:var(--teal)}
+footer{padding:26px 0;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header style="padding-bottom:28px"><div class="wrap"><h1>Line@ 官方帳號優化專案</h1><p style="margin:0">結案報告：讓司機夥伴更快找到答案，客服回覆更有效率。</p></div></header>
+
+<main class="wrap"><section class="case" id="line">
+<h2>專案成果</h2>
+<p class="sub">訂單成長爆發期，司機訊息由客服部分出，暫由產品營運部回覆並優化，完成後交回客服。共 4 個月，分兩階段（各 2 個月）。</p>
+<div class="kpis">
+<div class="kpi"><b>80%</b><span>訊息回覆耗時減少</span></div>
+<div class="kpi"><b>14 倍</b><span>熱門關鍵字訊息查找次數提升</span></div>
+<div class="kpi big"><b>圖文訊息</b><span>所有推播、關鍵字回覆皆圖文化</span></div>
+<div class="kpi big"><b>FAQ 資料庫</b><span>建立完整 FAQ 資料庫</span></div>
+<div class="kpi"><b>100</b><span>位司機親自訪談（電話 80、面談 20）</span></div>
+</div>
+
+<h2>我的角色</h2>
+<p class="sub">從問題定義到上線執行由我主導，設計同事協助視覺產出。</p>
+<div class="grid2">
+<div class="card"><h3>企劃與執行（我）</h3>親自訪談 100 位司機（電話訪談 80 位、面談 20 位），釐清使用痛點與目標對象；規劃兩階段專案；統計並分類訊息、建立關鍵字與常用回覆、建置 FAQ 資料庫；繪製 Wireframe；撰寫部落格與關鍵字回覆文案，並落地執行。</div>
+<div class="card"><h3>設計協作（設計同事）</h3>依我繪製的 Wireframe 與文案，協助產出下方選單的介面設計，以及關鍵字回覆與推播所用的圖文視覺。</div>
+</div>
+
+<h2>問題：司機在 Line@ 卡在哪</h2>
+<p class="sub">以 Persona「Alex，40 歲，餐飲業兼職外送」的旅程為例。紅色是痛點出現的階段。</p>
+<div class="steps" aria-label="用戶旅程">
+<div class="step"><b>查詢</b><small>打開 Line@、輸入關鍵字</small></div>
+<div class="step bad"><b>閱讀</b><small>內容不詳細，沒解答問題</small></div>
+<div class="step"><b>再查詢</b><small>輸入訊息問客服、等回覆</small></div>
+<div class="step bad"><b>離開</b><small>等等看回覆，關閉帳號</small></div>
+</div>
+
+<h2>痛點與對策</h2>
+<p class="sub">點選一個痛點，看專案做了哪些對應。</p>
+<div class="chips" id="pains">
+<button class="chip pain" aria-pressed="false" data-p="0">關鍵字回覆內容太少</button>
+<button class="chip pain" aria-pressed="false" data-p="1">訊息回覆太慢，沒人回</button>
+<button class="chip pain" aria-pressed="false" data-p="2">分不清推播和回覆</button>
+</div>
+<div class="grid2">
+<div>
+<div class="sol" data-s="0,2">關鍵字回覆圖文化</div>
+<div class="sol" data-s="0">優化關鍵字搜尋與自動回覆</div>
+<div class="sol" data-s="0,1">建立 FAQ 資料庫、增加問題小分類</div>
+<div class="sol" data-s="0">撰寫部落格</div>
+</div>
+<div>
+<div class="sol" data-s="1">統計每天訊息數量、問題大分類</div>
+<div class="sol" data-s="1">建立常用回覆與格式</div>
+<div class="sol" data-s="1">教育司機夥伴自己查找答案</div>
+<div class="sol" data-s="2">下方選單重新設計、增加圖文推播常見問題</div>
+</div>
+</div>
+<p class="note">對應關係依簡報的目標與痛點整理。</p>
+
+<h2>執行：兩階段進度</h2>
+<p class="sub">勾選項目看完成度，可用來向面試官逐項說明。</p>
+<div class="phase" id="phases">
+<div class="card"><h3>第一階段（2 個月）：打底</h3><ul data-ph>
+<li><label><input type="checkbox">統計每天訊息數量</label></li>
+<li><label><input type="checkbox">問題大分類</label></li>
+<li><label><input type="checkbox">關鍵字搜尋設置</label></li>
+<li><label><input type="checkbox">建立常用回覆、格式</label></li>
+<li><label><input type="checkbox">教育司機夥伴查找答案</label></li>
+<li><label><input type="checkbox">下方選單重新設計</label></li>
+<li><label><input type="checkbox">建立 FAQ 資料庫</label></li></ul><div class="bar"><i></i></div></div>
+<div class="card"><h3>第二階段（2 個月）：深化</h3><ul data-ph>
+<li><label><input type="checkbox">撰寫部落格</label></li>
+<li><label><input type="checkbox">增加問題小分類</label></li>
+<li><label><input type="checkbox">優化關鍵字搜尋</label></li>
+<li><label><input type="checkbox">優化關鍵字自動回覆</label></li>
+<li><label><input type="checkbox">關鍵字回覆圖文化</label></li>
+<li><label><input type="checkbox">增加圖文推播常見問題</label></li>
+<li><label><input type="checkbox">建立 FAQ 資料庫</label></li></ul><div class="bar"><i></i></div></div>
+</div>
+
+<h2>介面：重新設計的下方選單</h2>
+<p class="sub">依 Wireframe 還原六個入口，點選看它在流程中的角色。</p>
+<div class="grid2" style="align-items:center">
+<div class="phone"><div class="top">‹ Line@</div><div class="msg" id="msg">點選下方選單，查看入口說明。</div>
+<div class="menu" id="menu">
+<button aria-pressed="false">新手專區</button><button aria-pressed="false">常見問題</button><button aria-pressed="false">夥伴守則</button>
+<button aria-pressed="false">夥伴公告</button><button aria-pressed="false">菁英獎勵</button><button aria-pressed="false">保溫袋安裝教學</button></div></div>
+<div class="panel"><b>目標對象與目標</b>
+<p style="margin:8px 0">尚未成為夥伴：縮短進入門檻、減少訊息來回。<br>已成為夥伴：快速查找、有效率回覆。<br>回歸夥伴：快速找到新內容、無縫銜接。</p>
+<p style="margin:0">專案目標：縮短回覆時間、教育司機夥伴、優化介面。</p></div>
+</div>
+</section>
+
+<!-- ================= CASE 2 ================= -->
+</main>
+<footer><div class="wrap">作品集｜Line@ 官方帳號優化專案</div></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// pains
+$$('#pains .chip').forEach(c=>c.onclick=()=>{
+ const was=c.getAttribute('aria-pressed')==='true';
+ $$('#pains .chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+ if(!was)c.setAttribute('aria-pressed','true');
+ const p=was?null:c.dataset.p;
+ $$('.sol').forEach(s=>s.classList.toggle('on',p!==null&&s.dataset.s.split(',').includes(p)));
+ if(p===null)$$('.sol').forEach(s=>s.classList.add('on'));});
+$$('.sol').forEach(s=>s.classList.add('on'));
+// phases
+$$('[data-ph]').forEach(ul=>{const bar=$('i',ul.parentNode),f=()=>{const a=$$('input',ul);bar.style.width=a.filter(x=>x.checked).length/a.length*100+'%'};
+ $$('input',ul).forEach(i=>i.onchange=f);});
+// menu
+const info={新手專區:'新用戶入口：縮短進入門檻、減少猶豫。',常見問題:'FAQ 資料庫與常見問題圖文推播。',夥伴守則:'以圖文訊息呈現夥伴守則。',夥伴公告:'公告與推播集中在此，與客服回覆分開。',菁英獎勵:'獎勵相關資訊入口。',保溫袋安裝教學:'保溫袋安裝教學內容。'};
+$$('#menu button').forEach(b=>b.onclick=()=>{$$('#menu button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#msg').textContent=b.textContent+'：'+info[b.textContent]+'（點選後以圖文訊息回覆）';});
+</script>
+</body>
+</html>
