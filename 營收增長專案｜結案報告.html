@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>營收增長專案｜結案報告</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#F1F4F3;--card:#fff;--ink:#101D2B;--mute:#5B6876;--line:#D5DCDF;--amber:#F5A524;--teal:#0F8B8D;--red:#D6453D;--soft:#E3EEEE;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1620;--card:#15222F;--ink:#E8EEF2;--mute:#9AA8B5;--line:#2A3A49;--soft:#173038}}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 "Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#fff;padding:44px 0 0}
+header h1{font-size:clamp(28px,5vw,46px);line-height:1.25;margin:0 0 8px;font-weight:900;letter-spacing:.02em}
+header p{margin:0 0 28px;color:#B9C6D0;max-width:560px}
+nav{display:flex;gap:6px}
+nav button{font:700 15px "Noto Sans TC",sans-serif;padding:12px 20px;border:0;border-radius:10px 10px 0 0;background:#1E3042;color:#B9C6D0;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav button:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+section.case{padding:36px 0 70px}
+h2{font-size:26px;margin:52px 0 6px;line-height:1.35}
+h2:first-child{margin-top:0}
+.sub{color:var(--mute);margin:0 0 20px;max-width:640px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:8px 0 0}
+.kpi{background:var(--card);border-left:6px solid var(--teal);padding:18px 20px;border-radius:6px}
+.kpi b{display:block;font-size:44px;line-height:1.1;font-weight:900;color:var(--teal)}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.big b{font-size:30px;padding-top:9px}
+.panel{background:var(--card);border-radius:10px;padding:22px;border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font:500 14px "Noto Sans TC",sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.pain[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.sol{padding:10px 14px;border-radius:8px;background:var(--soft);margin:0 0 8px;opacity:.35;transition:opacity .2s}
+.sol.on{opacity:1;outline:2px solid var(--teal)}
+.steps{display:flex;gap:0;overflow-x:auto;padding-bottom:6px}
+.step{flex:1 0 150px;background:var(--soft);padding:14px 16px;margin-right:4px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);}
+.step.bad{background:#F6DAD7;color:#4A1814}
+.step b{display:block}.step small{opacity:.8}
+.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.phase ul{list-style:none;margin:10px 0 0;padding:0}
+.phase li label{display:flex;gap:10px;padding:5px 0;cursor:pointer;align-items:flex-start}
+.phase input{margin-top:7px;accent-color:var(--teal)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+.phone{width:250px;margin:0 auto;border:8px solid var(--ink);border-radius:30px;background:var(--card);overflow:hidden}
+.phone .top{padding:10px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.phone .msg{height:120px;padding:14px;font-size:13px;color:var(--mute)}
+.phone .menu{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.phone .menu button{font:500 12px/1.3 "Noto Sans TC",sans-serif;padding:14px 4px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:54px}
+.phone .menu button[aria-pressed=true]{background:var(--amber);color:#101D2B;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left;color:var(--mute)}
+td.hl,th.hl{background:var(--soft);font-weight:700}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--teal)}
+svg text{fill:var(--mute);font:12px "Noto Sans TC",sans-serif}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.calc label{font-size:13px;color:var(--mute);display:block}
+.calc input,.tbl input{width:100%;font:500 16px "Noto Sans TC",sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.out{font-size:36px;font-weight:900;color:var(--teal);line-height:1.2}
+.gantt{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;align-items:center;font-size:14px}
+.gantt .track{background:var(--line);height:22px;border-radius:5px;position:relative}
+.gantt .track i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--amber)}
+.gantt .track i.n{background:var(--teal)}
+footer{padding:26px 0;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header style="padding-bottom:28px"><div class="wrap"><h1>營收增長專案</h1><p style="margin:0">結案報告：特殊節日訂單暴增期，如何讓更多司機出來接單、同步拉高營收與保溫袋銷售。</p></div></header>
+
+<main class="wrap"><section class="case" id="revenue">
+<h2>專案成果</h2>
+<p class="sub">特殊節日前 2～3 週訂單大幅上升，每月活躍司機有限，需要刺激非活躍司機出來消化訂單。假設：司機一旦出來接單就會接一整天。</p>
+<div class="kpis">
+<div class="kpi"><b>90%</b><span>特殊節日期間平均接單率</span></div>
+<div class="kpi"><b>+27%</b><span>營收相較平時</span></div>
+<div class="kpi"><b>+23%</b><span>保溫袋銷售提升</span></div>
+</div>
+
+<h2>為什麼我們有機會</h2>
+<p class="sub">三個平台的司機高度重疊、尖峰時段也相同，但只有物流平台在特殊節日的訂單成長大。</p>
+<div class="panel scroll"><table>
+<tr><th></th><th>Panda</th><th>U</th><th class="hl">L（本專案）</th></tr>
+<tr><td>定位</td><td>餐飲外送</td><td>餐飲外送</td><td class="hl">物流外送</td></tr>
+<tr><td>訂單類型</td><td>餐飲為大宗</td><td>餐飲為大宗</td><td class="hl">包裹為大宗、餐飲次之</td></tr>
+<tr><td>訂單高峰</td><td>中午、傍晚</td><td>中午、傍晚</td><td class="hl">中午、傍晚</td></tr>
+<tr><td>司機重疊性</td><td>高</td><td>高</td><td class="hl">高</td></tr>
+<tr><td>特殊節日訂單成長</td><td>低</td><td>低</td><td class="hl">高</td></tr>
+<tr><td>保溫袋</td><td>必須</td><td>必須</td><td class="hl">用戶自行設定</td></tr></table></div>
+
+<h2>四項策略</h2>
+<div class="grid3" style="margin-top:14px">
+<div class="card"><h3>獎勵金</h3>完成指定數量的保溫袋訂單可得獎勵金，同時帶動保溫袋銷售。</div>
+<div class="card"><h3>離峰訂單</h3>與競品尖峰重疊，向下單用戶宣導把訂單分散到離峰時段。</div>
+<div class="card"><h3>保溫袋轉換</h3>成長以保溫袋訂單最多，透過各管道讓司機知道並購買。</div>
+<div class="card"><h3>專案司機</h3>優先處理企業用戶訂單與特殊品類訂單。</div>
+</div>
+
+<h2>需求預估：什麼時候訂單最多</h2>
+<p class="sub">滑過圖上的點看相對高度。週間以週四、週五成長最明顯；時段以 11 點與 14～16 點成長幅度最大。</p>
+<div class="grid2">
+<div class="panel"><b>週間（平時 vs 預估）</b><svg id="c1" viewBox="0 0 360 200" width="100%" role="img" aria-label="週間訂單預估折線圖"></svg></div>
+<div class="panel"><b>每日時段（平時 vs 預估）</b><svg id="c2" viewBox="0 0 360 200" width="100%" role="img" aria-label="時段訂單預估折線圖"></svg></div>
+</div>
+<p class="note">折線依原簡報曲線形狀描繪，原圖未標示數值，因此只呈現相對高低。如有實際數字，補上即可換成真實資料。</p>
+
+<h2>人力試算：要多少司機</h2>
+<p class="sub">公式：預計須完成單數 = 預計訂單 × 目標接單率；單小時需求人數 = 須完成單數 ÷ 平均單小時效率。</p>
+<div class="panel"><div class="calc">
+<div><label for="o">預計訂單（單／小時）</label><input id="o" type="number" value="300" min="0"></div>
+<div><label for="r">目標接單率 %</label><input id="r" type="number" value="90" min="0" max="100"></div>
+<div><label for="e">平均單小時效率（單／小時）</label><input id="e" type="number" value="1.5" min="0.1" step="0.1"></div>
+<div><label>預計須完成單數</label><div class="out" id="need" style="font-size:24px">–</div></div>
+<div><label>單小時至少需活躍人數</label><div class="out" id="ppl">–</div></div>
+</div><p class="note">數值為示範輸入，非原專案資料。保溫袋人力以同一公式、改填保溫袋訂單與接單率。</p></div>
+
+<h2>獎勵預估：花多少錢</h2>
+<p class="sub">門檻越高，完成人數越少。可直接修改各級「預估完成人數」，看總花費怎麼變。</p>
+<div class="panel scroll"><table class="tbl" id="rw">
+<tr><th>獎勵金</th><th>平均每小時成本</th><th>計算區間</th><th>預估完成人數</th><th>預計花費</th></tr></table>
+<p style="margin:14px 0 0">總預計花費 <span class="out" id="tot">–</span></p>
+<svg id="c3" viewBox="0 0 360 120" width="100%" role="img" aria-label="各級獎勵預計花費長條圖"></svg></div>
+
+<h2>宣傳：兩週內觸及不同對象</h2>
+<div class="panel"><div class="gantt" id="gt"></div>
+<p class="note">橘色＝所有夥伴，藍綠＝非活躍夥伴。長度代表宣傳天數（最長 2 週）。</p></div>
+</section>
+</main>
+<footer><div class="wrap">作品集｜營收增長專案</div></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// line charts
+function chart(id,labels,a,b){const svg=$(id),W=360,H=200,l=28,r=10,t=14,bt=26,n=labels.length;
+ const x=i=>l+i*(W-l-r)/(n-1),y=v=>H-bt-v*(H-bt-t);
+ let h=`<line x1="${l}" y1="${H-bt}" x2="${W-r}" y2="${H-bt}" stroke="var(--line)"/>`;
+ labels.forEach((s,i)=>h+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${s}</text>`);
+ [[a,'var(--mute)','平時'],[b,'var(--amber)','預估']].forEach(([d,c,nm],k)=>{
+  h+=`<polyline fill="none" stroke="${c}" stroke-width="3" points="${d.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+  d.forEach((v,i)=>h+=`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${c}"><title>${labels[i]} ${nm}（相對值 ${Math.round(v*100)}）</title></circle>`);
+  h+=`<text x="${W-r-4}" y="${14+k*14}" text-anchor="end" style="fill:${c}">● ${nm}</text>`;});
+ svg.innerHTML=h;}
+chart('#c1',['週一','週二','週三','週四','週五'],[.22,.3,.28,.33,.45],[.35,.4,.45,.7,.85]);
+chart('#c2',[10,11,12,13,14,15,16,17,18,19].map(v=>v+'時'),[.3,.42,.32,.27,.37,.36,.29,.31,.25,.23],[.38,.65,.55,.48,.95,.92,.65,.45,.48,.34]);
+// manpower
+function calc(){const o=+$('#o').value,r=+$('#r').value,e=+$('#e').value;const n=o*r/100;$('#need').textContent=isFinite(n)?Math.round(n*10)/10+' 單':'–';$('#ppl').textContent=e>0&&isFinite(n)?Math.ceil(n/e)+' 人':'–';}
+['o','r','e'].forEach(i=>$('#'+i).oninput=calc);calc();
+// rewards
+const rows=[[0,0,1,20],[2,1,2,15],[4,2,3,11],[6,3,4,8],[8,4,5,5],[10,5,6,2]];
+const tb=$('#rw');
+rows.forEach((d,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${d[0]}</td><td>${d[1]}</td><td>${d[2]} 小時</td><td><input type="number" min="0" value="${d[3]}" aria-label="第${i+1}級預估完成人數"></td><td class="cost"></td>`;tb.appendChild(tr);});
+function rw(){let tot=0;const cs=[];$$('#rw tr:not(:first-child)').forEach((tr,i)=>{const c=rows[i][0]*(+$('input',tr).value||0);cs.push(c);tot+=c;$('.cost',tr).textContent=c;});
+ $('#tot').textContent=tot;const m=Math.max(...cs,1);
+ $('#c3').innerHTML=cs.map((c,i)=>{const w=40,g=18,h=c/m*80;return `<rect x="${10+i*(w+g)}" y="${95-h}" width="${w}" height="${h}" rx="3" fill="var(--teal)"><title>獎勵 ${rows[i][0]}：${c}</title></rect><text x="${10+i*(w+g)+w/2}" y="112" text-anchor="middle">${rows[i][0]}</text><text x="${10+i*(w+g)+w/2}" y="${91-h}" text-anchor="middle">${c}</text>`}).join('');}
+$$('#rw input').forEach(i=>i.oninput=rw);rw();
+// gantt
+[['公告文案・Line@',2,0],['CS app chat 推廣',2,0],['教育訓練',2,0],['部落格',2,0],['電訪話術',2,1],['簡訊',1,1],['公告圖樣・Line@',2,0],['公告圖樣・Driver app 背景',2,0]].forEach(([n,w,x])=>{
+ $('#gt').insertAdjacentHTML('beforeend',`<div>${n}</div><div class="track"><i class="${x?'n':''}" style="left:0;width:${w/2*100}%"></i></div>`);});
+</script>
+</body>
+</html>
